@@ -59,5 +59,8 @@ for unit in room-temperature-prometheus.service room-temperature-panel.service; 
     install -Dm644 "$room/$unit" "$HOME/.config/systemd/user/$unit"
 done
 systemctl --user daemon-reload
+if gnome-extensions info ubuntu-appindicators@ubuntu.com >/dev/null 2>&1; then
+    gnome-extensions enable ubuntu-appindicators@ubuntu.com
+fi
 systemctl --user enable room-temperature-panel.service
 systemctl --user restart room-temperature-panel.service
