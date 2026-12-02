@@ -103,3 +103,12 @@ desktop, then log out and back in to load the extension. The panel shows
 A dash indicates an unavailable temperature sensor. The installer selects the
 extension format for the installed GNOME Shell. The shared panel code lives in
 `gnome/system-stats/panel.js`.
+
+The same installer adds the 🐸 room temperature indicator. It displays available
+readings as whole degrees separated by `|`, in menu order. Click the frog for
+room names and temperatures to one decimal place. Readings refresh every 30 seconds.
+
+This indicator uses Ubuntu AppIndicators, GTK 3 and the
+`gir1.2-ayatanaappindicator3-0.1` package. Its user service uses
+`/snap/bin/kubectl` and the machine's existing
+`~/.kube/config-files/terrarino.yaml` to reach Prometheus.

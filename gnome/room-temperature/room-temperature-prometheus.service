@@ -1,0 +1,8 @@
+[Unit]
+Description=Local Prometheus connection for room temperature panel
+PartOf=graphical-session.target
+
+[Service]
+ExecStart=/snap/bin/kubectl --kubeconfig %h/.kube/config-files/terrarino.yaml --context terrarino -n monitoring port-forward --address 127.0.0.1 pod/prometheus-kube-prometheus-stack-prometheus-0 19092:9090
+Restart=always
+RestartSec=5

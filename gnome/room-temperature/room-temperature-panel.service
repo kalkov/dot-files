@@ -1,0 +1,14 @@
+[Unit]
+Description=Room temperatures in the GNOME panel
+After=graphical-session.target room-temperature-prometheus.service
+Wants=room-temperature-prometheus.service
+PartOf=graphical-session.target
+
+[Service]
+ExecStart=/usr/bin/python3 %h/.local/libexec/room_temperature_panel.py
+Environment=GI_TYPELIB_PATH=%h/.local/lib/girepository-1.0
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=graphical-session.target

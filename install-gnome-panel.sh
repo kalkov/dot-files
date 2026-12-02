@@ -51,3 +51,13 @@ for key in ('disabled-extensions', 'enabled-extensions'):
         settings.set_strv(key, entries + [uuid])
 Gio.Settings.sync()
 PY
+
+room="$root/gnome/room-temperature"
+install -Dm755 "$room/room_temperature_panel.py" "$HOME/.local/libexec/room_temperature_panel.py"
+install -Dm644 "$room/room-frog.png" "$HOME/.local/share/icons/hicolor/64x64/status/room-frog.png"
+for unit in room-temperature-prometheus.service room-temperature-panel.service; do
+    install -Dm644 "$room/$unit" "$HOME/.config/systemd/user/$unit"
+done
+systemctl --user daemon-reload
+systemctl --user enable room-temperature-panel.service
+systemctl --user restart room-temperature-panel.service
