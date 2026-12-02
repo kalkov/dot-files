@@ -94,3 +94,12 @@ Credentials are machine-local and not stored in this repo.
 4. Place kubeconfig files in `~/.kube/config-files/` (as `.yaml` symlinks)
 5. Place SSH keys in `~/.ssh/` (config is already symlinked, keys are machine-local)
 6. `gh auth login` — authenticate the GitHub CLI
+
+## GNOME system stats panel
+
+Run `~/dot-files/install-gnome-panel.sh` after cloning or pulling on a GNOME
+desktop, then log out and back in to load the extension. The panel shows
+🖥️ CPU usage, 🧠 memory usage and 🌡️ CPU temperature every two seconds.
+A dash indicates an unavailable temperature sensor. The installer selects the
+extension format for the installed GNOME Shell. The shared panel code lives in
+`gnome/system-stats/panel.js`.
