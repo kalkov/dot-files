@@ -2,7 +2,12 @@
 set -euo pipefail
 
 root=$(cd "$(dirname "$0")" && pwd)
-major=$(gnome-shell --version | awk '{print int($NF)}')
+version=$(gnome-shell --version | awk '{print $NF}')
+major=${version%%.*}
+shell_version=$major
+if [[ $major == 3 ]]; then
+    shell_version=${version%.*}
+fi
 uuid=system-stats@local
 dir=${XDG_DATA_HOME:-$HOME/.local/share}/gnome-shell/extensions/$uuid
 mkdir -p "$dir"
@@ -35,7 +40,7 @@ function init() {}
 JS
 fi
 cat "$root/gnome/system-stats/panel.js" >> "$tmp/extension.js"
-printf '{"uuid":"%s","name":"System Stats","description":"CPU usage, memory usage and CPU temperature","shell-version":["%s"],"version":2}\n' "$uuid" "$major" > "$tmp/metadata.json"
+printf '{"uuid":"%s","name":"System Stats","description":"CPU usage, memory usage and CPU temperature","shell-version":["%s"],"version":2}\n' "$uuid" "$shell_version" > "$tmp/metadata.json"
 mv "$tmp/extension.js" "$tmp/metadata.json" "$dir/"
 # A running Shell discovers newly installed extensions at the next login.
 /usr/bin/python3 - "$uuid" <<'PY'
