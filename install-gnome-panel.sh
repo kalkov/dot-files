@@ -42,6 +42,7 @@ fi
 cat "$root/gnome/system-stats/panel.js" >> "$tmp/extension.js"
 printf '{"uuid":"%s","name":"System Stats","description":"CPU usage, memory usage and CPU temperature","shell-version":["%s"],"version":2}\n' "$uuid" "$shell_version" > "$tmp/metadata.json"
 mv "$tmp/extension.js" "$tmp/metadata.json" "$dir/"
+install -m644 "$root/gnome/system-stats/stylesheet.css" "$dir/stylesheet.css"
 # A running Shell discovers newly installed extensions at the next login.
 /usr/bin/python3 - "$uuid" <<'PY'
 import sys
