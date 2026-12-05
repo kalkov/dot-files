@@ -53,3 +53,7 @@ VPN must be active to reach cluster-internal Vault URLs and ingresses.
 
 Managed at `~/dot-files` (github.com/kalkov/dot-files).
 After any change: commit and push so other machines stay in sync.
+
+## Shorthand
+
+When I say `crc`, commit the changes related to the current task.
