@@ -45,6 +45,7 @@ for source in $dotfiles_dir/*; do
     [[ "$(basename $source)" == ".kube" ]] && continue
     [[ "$(basename $source)" == ".config" ]] && continue
     [[ "$(basename $source)" == ".claude" ]] && continue
+    [[ "$(basename $source)" == ".codex" ]] && continue
     dest=~/${source##*/}
     echo "Symlinking: $source to: $dest"
     ln -sf $source $dest
@@ -87,6 +88,10 @@ echo "Symlinked: $dotfiles_dir/.claude/settings.json to: ~/.claude/settings.json
 ln -sf $dotfiles_dir/.claude/statusline.sh ~/.claude/statusline.sh
 chmod +x $dotfiles_dir/.claude/statusline.sh
 echo "Symlinked: $dotfiles_dir/.claude/statusline.sh to: ~/.claude/statusline.sh"
+
+if command -v codex >/dev/null; then
+    "$(dirname -- "${BASH_SOURCE[0]}")/install-codex-statusline.sh" || exit 1
+fi
 
 echo "Installing AWS config..."
 mkdir -p ~/.aws

@@ -58,8 +58,19 @@ In addition to the essential symlinks, installs:
 | ghostty config | `~/.config/ghostty/config` |
 | Claude Code settings | `~/.claude/settings.json` |
 | Claude Code status line | `~/.claude/statusline.sh` |
+| Codex CLI status line | `tui.status_line` in the Codex user config, when the CLI is installed |
 | kube loader | `~/.kube/load-kube-configs.sh` |
 | Global AI context | `~/CLAUDE.md`, `~/AGENTS.md` |
+
+### Codex CLI status line
+
+The shared field order lives in `full/.codex/statusline.json`. To apply it
+after installing Codex or pulling an update, run this from the checkout.
+
+    ./install-codex-statusline.sh
+
+The installer uses Python 3 and the Codex CLI to update `tui.status_line` in
+your user config. Each machine keeps its other Codex settings.
 
 ## Vault access
 
