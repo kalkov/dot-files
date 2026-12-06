@@ -1,0 +1,6 @@
+{
+  "uuid": "home-weather@local",
+  "name": "Weather and home temperatures",
+  "description": "Panel weather and Home Assistant temperatures on the desktop",
+  "shell-version": ["50"]
+}

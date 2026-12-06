@@ -1,0 +1,9 @@
+.home-weather-card {
+    padding: 18px 22px;
+    spacing: 10px;
+    border-radius: 14px;
+    background-color: rgba(25, 28, 33, 0.88);
+    color: white;
+    font-size: 15px;
+}
+.home-weather-title { font-weight: bold; font-size: 18px; }
