@@ -77,3 +77,4 @@ vault-use() {
 }
 _vault-use() { _files -W "$HOME/.config/vault" -g '*.env(:r)' }
 compdef _vault-use vault-use
+export PATH="/home/merops/.local/bin:$PATH"

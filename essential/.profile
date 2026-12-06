@@ -25,3 +25,6 @@ fi
 export PATH="$PATH:$HOME/.rvm/bin"
 
 [[ -s "$HOME/.rvm/scripts/rvm" ]] && source "$HOME/.rvm/scripts/rvm" # Load RVM into a shell session *as a function*
+
+# Ensure /home/merops/.local/bin is in PATH
+[ -d "/home/merops/.local/bin" ] && case ":$PATH:" in *:"/home/merops/.local/bin":*) ;; *) export PATH="/home/merops/.local/bin:$PATH" ;; esac
